@@ -6,7 +6,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableParallel, RunnablePassthrough
@@ -19,7 +19,7 @@ os.makedirs(CHROMA_DIR, exist_ok=True)
 
 # Load embedding + LLM once
 embedding = HuggingFaceEmbeddings()
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.6)
 
 # We'll store the active collection name here (set during processing)
 _ACTIVE_COLLECTION = None
